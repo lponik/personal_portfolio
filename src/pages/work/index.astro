@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import { getPublishedWork } from '../../data/work';
+const projects = await getPublishedWork();
+---
+<BaseLayout title="Work | Logan Ponik" description="Technical notes and source code for Logan Ponik's software and infrastructure projects.">
+  <main id="main" class="page-shell archive-page" tabindex="-1">
+    <header class="page-intro"><p class="eyebrow accent">Project archive</p><h1>Work</h1><p>Source code and notes for each project.</p></header>
+    <section class="archive-list" aria-labelledby="archive-title"><div class="section-heading"><h2 id="archive-title">All work</h2><span class="eyebrow">{String(projects.length).padStart(2, '0')} projects</span></div>{projects.map((project) => <ProjectRow project={project} />)}</section>
+  </main>
+</BaseLayout>

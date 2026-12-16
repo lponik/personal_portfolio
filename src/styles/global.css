@@ -1,7 +1,7 @@
 @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/geist-variable.woff2') format('woff2'); }
 @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url('/fonts/jetbrains-mono-variable.woff2') format('woff2'); }
 :root {
-  --background: #060807; --surface: #0c100e; --text: #f1f3ef; --muted: #a9afa9;
+  --background: #060807; --text: #f1f3ef; --muted: #a9afa9;
   --border: #2c342e; --accent: #52e879; --page-width: 1104px; --reading-width: 65ch;
   --font-body: 'Geist', 'Helvetica Neue', sans-serif;
   --font-mono: 'JetBrains Mono', Consolas, monospace;
@@ -25,7 +25,7 @@ body { position: relative; isolation: isolate; margin: 0; background: var(--back
   opacity: var(--texture-opacity);
 }
 .terminal-texture text { font-family: var(--font-mono); font-size: 11px; font-weight: 400; }
-.terminal-character { animation: terminal-character var(--character-duration) steps(1, end) var(--character-delay) infinite; }
+.terminal-character { animation: terminal-character var(--duration) steps(1, end) var(--delay) infinite; }
 .terminal-glyph { visibility: hidden; animation: terminal-glyph var(--swap-duration) steps(1, end) calc(var(--swap-delay) - var(--swap-duration) * var(--glyph-phase)) infinite; }
 .terminal-glyph:first-child { visibility: visible; }
 @keyframes terminal-glyph {
@@ -33,7 +33,7 @@ body { position: relative; isolation: isolate; margin: 0; background: var(--back
   33.333333%, 100% { visibility: hidden; }
 }
 @keyframes terminal-character {
-  0%, 18%, 52%, 80%, 100% { opacity: var(--character-dim); }
+  0%, 18%, 52%, 80%, 100% { opacity: var(--dim); }
   5%, 23%, 46%, 65%, 87% { opacity: 1; }
   11%, 36%, 71%, 94% { opacity: .55; }
 }
@@ -85,7 +85,6 @@ img { display: block; max-width: 100%; height: auto; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
 .section-heading h2 { font-size: 1rem; font-weight: 600; }
 .section-index { margin-right: 14px; color: var(--accent); }
-.section-note { font-size: .6875rem; }
 .featured-project { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; padding-block: 4px 40px; }
 .featured-project.without-image { grid-template-columns: 1fr; }
 .featured-copy h3 { margin: 0 0 18px; font-size: 2.75rem; letter-spacing: -.05em; font-weight: 500; }
@@ -136,14 +135,9 @@ img { display: block; max-width: 100%; height: auto; }
 .case-body { max-width: 720px; margin-inline: auto; }
 .prose { max-width: var(--reading-width); overflow-wrap: anywhere; }
 .prose h2 { font-size: 1.6rem; font-weight: 500; letter-spacing: -.03em; margin-block: 32px 16px; }
-.prose h3 { margin-block: 28px 12px; font-size: 1.1rem; }
-.prose p, .prose ul, .prose ol, .prose figure { margin-block: 18px; color: var(--muted); }
-.prose li + li { margin-top: 8px; }
+.prose p { margin-block: 18px; color: var(--muted); }
 .prose a { color: var(--text); }
-.prose pre { max-width: 100%; overflow: auto; padding: 20px; border: 1px solid var(--border); font-size: .8125rem; }
 .prose code { font-family: var(--font-mono); font-size: .85em; }
-.prose pre code { font-size: inherit; }
-.prose strong { color: var(--text); font-weight: 600; }
 .related-work { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; border-top: 1px solid var(--border); padding-top: 32px; margin-top: 72px; }
 .related-link { display: grid; gap: 6px; max-width: 400px; text-decoration: none; }
 .related-link > span:last-child { display: flex; gap: 24px; align-items: baseline; }
@@ -159,8 +153,7 @@ img { display: block; max-width: 100%; height: auto; }
   .featured-copy { max-width: 570px; }
   .featured-copy h3 { margin: 0 0 12px; }
   .featured-figure { max-width: 620px; }
-  .about-grid { grid-template-columns: 1fr; gap: 36px; }
-  .about-grid { align-items: start; }
+  .about-grid { grid-template-columns: 1fr; align-items: start; gap: 36px; }
   .internship { border-left: 0; border-top: 1px solid var(--border); padding: 24px 0 0; }
 }
 @media (max-width: 500px) {
@@ -175,7 +168,6 @@ img { display: block; max-width: 100%; height: auto; }
   .hero h1 { font-size: clamp(2.5rem, 10vw, 3.6rem); letter-spacing: -.06em; }
   .section { padding-top: 28px; }
   .section-heading { margin-bottom: 28px; }
-  .section-note { display: none; }
   .featured-project { padding-bottom: 28px; }
   .featured-copy h3 { font-size: 2.25rem; }
   .project-summary { font-size: .9375rem; }

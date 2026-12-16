@@ -40,7 +40,7 @@ A project appears when `published` is `true` and its Markdown body contains text
 
 Images, demo URLs, and code URLs are optional. Related links resolve to published projects. Images are not clickable. Project titles and text links open project pages.
 
-The home anchors are `#projects`, `#about`, `#contact`, and `#experience`. External links open in the same tab. Both original resume assets remain available, including `/assets/LoganPonik.pdf`, but the site has no resume link. Project entries show a title, one-sentence description, and short technology list, without numbers or project-type labels.
+The wordmark links to the root page (`/`). The home anchors are `#projects`, `#about`, `#contact`, and `#experience`. External links open in the same tab. Both original resume assets remain available, including `/assets/LoganPonik.pdf`, but the site has no resume link. Project entries show a title, one-sentence description, and short technology list, without numbers or project-type labels.
 
 ## Deployment
 

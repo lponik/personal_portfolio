@@ -38,7 +38,7 @@ const ogImageUrl = new URL(site.avatarPath, site.url).toString();
     <TerminalTexture />
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header"><div class="page-shell header-inner">
-      <a class="terminal-id" href={home ? '#top' : '/'} aria-label="Logan Ponik home">logan@portfolio:<span>~</span><span class="terminal-cursor" aria-hidden="true">_</span></a>
+      <a class="terminal-id" href="/" aria-label="Logan Ponik home">logan@portfolio:<span>~</span><span class="terminal-cursor" aria-hidden="true">_</span></a>
       <nav aria-label="Primary navigation"><ul class="nav-list">
         {site.navigation.map(({ id, label }) => <li><a href={id === 'projects' ? '/work/' : home ? `#${id}` : `/#${id}`} aria-current={!home && id === 'projects' ? 'page' : undefined}>{label}</a></li>)}
       </ul></nav>

@@ -72,7 +72,10 @@ function fragmentsFor(cluster: Cluster) {
     <svg class:list={['terminal-cluster', cluster.mobile ? 'terminal-cluster--mobile' : 'terminal-cluster--desktop']} x={cluster.x} y={cluster.y} width={cluster.width} height={cluster.height}>
       {fragmentsFor(cluster).map((fragment) => (
         <text x={fragment.x.toFixed(1)} y={fragment.y.toFixed(1)} fill-opacity={fragment.opacity.toFixed(2)}>{fragment.characters.map(({ x, duration, delay, dim, variants, swapDuration, swapDelay }) => (
-          <tspan class="terminal-character" x={x} style={`--character-duration: ${duration}s; --character-delay: ${delay}s; --character-dim: ${dim}; --swap-duration: ${swapDuration}s; --swap-delay: ${swapDelay}s;`}>
+          <tspan class="terminal-character" x={x} style={{
+            '--duration': `${duration}s`, '--delay': `${delay}s`, '--dim': dim,
+            ...(variants.length > 1 ? { '--swap-duration': `${swapDuration}s`, '--swap-delay': `${swapDelay}s` } : {}),
+          }}>
             {variants.length === 1 ? variants[0] : variants.map((glyph, index) => <tspan class="terminal-glyph" x={x} style={`--glyph-phase: ${index / 3};`}>{glyph}</tspan>)}
           </tspan>
         ))}</text>

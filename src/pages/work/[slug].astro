@@ -21,7 +21,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'CreativeWork', name
         <div class="case-links">{data.demo && <a class="button-link" href={data.demo} aria-label={`${data.title} demo`}>Demo <span aria-hidden="true">↗</span></a>}{data.code && <a class="text-link" href={data.code} aria-label={`${data.title} source code`}>Code <span aria-hidden="true">↗</span></a>}</div>
       </header>
       {data.image && <figure class="case-figure">
-        <picture>{data.image.mobile && <source media="(max-width: 600px)" srcset={data.image.mobile.src} width={data.image.mobile.width} height={data.image.mobile.height} />}<img src={data.image.src} alt={data.image.alt} width={data.image.width} height={data.image.height} fetchpriority="high" /></picture>
+        <img src={data.image.src} alt={data.image.alt} width={data.image.width} height={data.image.height} fetchpriority="high" />
       </figure>}
 
       <div class="case-body"><div class="prose"><Content /></div></div>

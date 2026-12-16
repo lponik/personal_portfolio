@@ -1,36 +1,59 @@
-# Logan Ponik Portfolio
+# Logan Ponik portfolio
 
-A static, single-page portfolio built with Astro. The site uses semantic HTML and plain CSS with no client-side JavaScript.
+A static Astro 5 site with plain CSS, local fonts, and Markdown project pages. Content and navigation work without JavaScript.
 
 ## Commands
 
-```bash
-npm install
-npm run dev
-npm run build
-npm run preview
-```
+The project uses npm and Node 20. Astro 5.18 supports Node 18.20.8, ^20.3.0, or >=22.
 
-The development server runs at `http://localhost:3001`.
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install dependencies from the lockfile. |
+| `npm run dev` | Start the development server on port 3001. |
+| `npm run build` | Generate the static site and sitemap in `dist/`. |
+| `npm run preview` | Serve the build locally. |
+| `npx tsc --noEmit` | Check TypeScript files. |
+| `git diff --check` | Check the diff for whitespace errors. |
 
-## Structure
+## Source files
 
-```text
-src/
-├── data/site.ts             # All portfolio copy, links, experience, skills, and projects
-├── layouts/BaseLayout.astro # HTML document and SEO metadata
-├── pages/index.astro        # Complete page structure
-└── styles/global.css        # Design tokens, layout, and responsive styles
-```
+| Path | Contents |
+| --- | --- |
+| `src/data/site.ts` | About, experience, contact links, and homepage metadata. |
+| `src/content/work/*.md` | Project metadata and Markdown text. |
+| `src/content.config.ts` | Project schema. |
+| `src/data/work.ts` | Publication rules and homepage selection. |
+| `src/pages/work/` | Archive and project page templates. |
+| `src/layouts/BaseLayout.astro` | Shared navigation, footer, and document metadata. |
+| `src/styles/global.css` | Colors, typography, and responsive layout. |
+| `public/assets/work/` | Terris screenshot and Terraform diagram. |
+| `src/components/TerminalTexture.astro` | Hexadecimal background clusters. |
+| `public/fonts/` | Geist and JetBrains Mono files and licenses. |
 
-Static assets live in `public/assets/`. The only route is `/`, and Astro produces a fully static build in `dist/`.
+The background uses distinct hexadecimal clusters across the full document height at up to 9% opacity. Each character flickers independently over a varied 3.6–9.1 second cycle. Some also cycle through different hex values using CSS. Animation is disabled for reduced motion. Local fades protect text, and mobile uses fewer fragments. The texture has no glow or repeating tile.
 
-## Editing content
+## Publication rules
 
-Edit `src/data/site.ts` for personal details, navigation, profile links, experience, skills, projects, and SEO copy. Array order controls the rendered order of navigation items, skill groups, and projects.
+A project appears when `published` is `true` and its Markdown body contains text. Each project has a unique, explicit `slug`.
 
-Edit `src/pages/index.astro` only when changing page structure. Edit `src/styles/global.css` for visual changes.
+`selectionOrder` controls homepage selection. The homepage shows at most three case studies and two experiments. The archive shows every published project. Experiments use `kind: experiment` and the same Markdown format as case studies.
+
+Images, demo URLs, and code URLs are optional. Related links resolve to published projects. Images are not clickable. Project titles and text links open project pages.
+
+The wordmark links to the root page (`/`). The home anchors are `#projects`, `#about`, `#contact`, and `#experience`. External links open in the same tab. Both original resume assets remain available, including `/assets/LoganPonik.pdf`, but the site has no resume link. Project entries show a title, one-sentence description, and short technology list, without numbers or project-type labels.
 
 ## Deployment
 
-Pushes to `main` deploy to GitHub Pages through `.github/workflows/deploy.yml`. The production domain is `https://www.loganponik.com/`.
+The canonical host is `https://loganponik.com/`. The www address redirects there. `CNAME`, `astro.config.mjs`, `site.url`, and `public/robots.txt` use that host.
+
+Pushes to `main` trigger `.github/workflows/deploy.yml`. The workflow also accepts manual dispatch. This branch has not been deployed.
+
+The redesign branch is `redesign/selected-work`, based on local `v2` at `4cadc7a`. As checked on December 16, 2026, the [latest successful Pages run](https://github.com/lponik/personal_portfolio/actions/runs/36370157316) deployed remote `main` at `5a23db4`. Local `main` is older, at `c343445`. A merge must preserve the newer remote changes.
+
+## Project evidence
+
+Project pages link to source files at specific commits. The Terris screenshot was captured on December 16, 2026. The Terraform deployment was validated in AWS, then destroyed. Rocky has health-check scripts but no published recovery trace. Research++ includes saved review output with unresolved evidence gaps.
+
+The Terraform diagram is copied from the [source SVG at commit `68ab5a5`](https://github.com/lponik/terraform-arch/blob/68ab5a53bfb46c1810cdda5bb7ef16d0e969d1ae/docs/architecture/aws-resilient-web-service.svg). The case study uses documentation from the same commit.
+
+Screenshots and check reports are in the ignored `artifacts/review/` directory. LinkedIn blocks automated requests, so its existing profile URL has not been independently verified.

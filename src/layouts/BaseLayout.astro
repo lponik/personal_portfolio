@@ -1,53 +1,52 @@
 ---
 import '../styles/global.css';
-
-interface Props {
-  title: string;
-  description: string;
-  keywords: readonly string[];
-  ogImage: string;
-  jsonLd: Record<string, unknown> | Array<Record<string, unknown>>;
-  canonical?: string;
-}
-
-const { title, description, keywords, canonical, ogImage, jsonLd } = Astro.props;
-
-const siteUrl = Astro.site?.toString() ?? Astro.url.origin;
-const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteUrl).toString();
-const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, siteUrl).toString();
-const jsonLdString = JSON.stringify(jsonLd);
+import { site } from '../data/site';
+import TerminalTexture from '../components/TerminalTexture.astro';
+interface Props { title: string; description: string; jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>; }
+const { title, description, jsonLd } = Astro.props;
+const home = Astro.url.pathname === '/';
+const canonicalUrl = new URL(Astro.url.pathname, site.url).toString();
+const ogImageUrl = new URL(site.avatarPath, site.url).toString();
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta content={description} name="description" />
-    <meta content={keywords.join(', ')} name="keywords" />
-    <meta content="Logan Ponik" name="author" />
-    <meta content="index, follow" name="robots" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <link href={canonicalUrl} rel="canonical" />
-    <meta content={title} property="og:title" />
-    <meta content={description} property="og:description" />
-    <meta content={canonicalUrl} property="og:url" />
-    <meta content="website" property="og:type" />
-    <meta content={ogImageUrl} property="og:image" />
-    <meta content="Logan Ponik" property="og:site_name" />
-    <meta content="summary_large_image" name="twitter:card" />
-    <meta content={title} name="twitter:title" />
-    <meta content={description} name="twitter:description" />
-    <meta content={ogImageUrl} name="twitter:image" />
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script set:html={jsonLdString} type="application/ld+json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#060807" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content="Logan Ponik" />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+    <link rel="preload" href="/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-variable.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
   </head>
   <body>
+    <TerminalTexture />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><div class="page-shell header-inner">
+      <a class="terminal-id" href="/" aria-label="Logan Ponik home">logan@portfolio:<span>~</span><span class="terminal-cursor" aria-hidden="true">_</span></a>
+      <nav aria-label="Primary navigation"><ul class="nav-list">
+        {site.navigation.map(({ id, label }) => <li><a href={id === 'projects' ? '/work/' : home ? `#${id}` : `/#${id}`} aria-current={!home && id === 'projects' ? 'page' : undefined}>{label}</a></li>)}
+      </ul></nav>
+    </div></header>
     <slot />
+    <footer class="page-shell site-footer" id="contact" aria-labelledby="contact-title">
+      <div class="section-heading"><h2 id="contact-title">{home && <span class="section-index" aria-hidden="true">03 /</span>}Contact</h2></div>
+      <ul class="contact-links">{site.profileLinks.map(({label,href}) => <li><a href={href}>{label} <span aria-hidden="true">↗</span></a></li>)}</ul>
+    </footer>
   </body>
 </html>

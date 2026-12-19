@@ -4,7 +4,7 @@ export const site = {
   education: 'B.S. in Computer Science from the University of Delaware',
   certifications: ['AWS Certified Solutions Architect – Associate', 'CompTIA Security+'],
   avatarPath: '/assets/lponik-headshot.jpg',
-  about: 'I like building and troubleshooting the systems that keep software running. I’m interested in cloud infrastructure, security, practical engineering, and applying AI to real problems.',
+  about: 'I like building and troubleshooting the systems that keep software running. I’m interested in cloud infrastructure, cybersecurity, practical engineering, and applying AI to real problems.',
   email: 'mailto:loganponik@gmail.com',
   navigation: [{ id: 'about', label: 'About' }, { id: 'projects', label: 'Work' }, { id: 'blog', label: 'Blog' }, { id: 'contact', label: 'Contact' }],
   profileLinks: [

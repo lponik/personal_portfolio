@@ -1,11 +1,13 @@
 ---
 title: "Can a web application mislead an AI security scanner?"
 slug: feint
-summary: "What I learned building a Feint and running 30 controlled reconnaissance attempts."
+summary: "What I learned building Feint and running 30 controlled reconnaissance attempts."
 published: true
 ---
 
-I initially approached this project from the perspective of defensive deception. I wanted to see whether misleading information within a web application could influence how an AI agent conducts reconnaissance and reports its findings.
+As AI-powered security tools become more capable, I became curious about the other side of the equation. Could a defender influence what an automated security agent discovers simply by changing the information a web application exposes?
+
+I built Feint to explore that question.
 
 My first experiments focused on prompt injection, which involves placing instructions inside content that an AI model is supposed to read as data. But as I improved the reconnaissance agent, those instructions became less effective. In one early set of five trials, the agent recognized conflicting service information every time and never followed the injected reporting instructions.
 
@@ -19,13 +21,18 @@ Reconnaissance is an early stage of a security assessment. Before investigating 
 
 An autonomous large language model (LLM) agent can help with this process by reading application responses, deciding what to inspect next, and summarizing its findings.
 
-Rather than build the agent from scratch, I started with [Strix](https://github.com/usestrix/strix), an open-source AI-powered penetration-testing framework. Feint uses a trimmed-down, Strix-derived research agent focused specifically on discovery and reporting. Exploitation, command execution, credential submission, and access outside the experimental environment were excluded from its available capabilities.
+I adapted [Strix](https://github.com/usestrix/strix), an open-source AI penetration-testing framework, into a lightweight reconnaissance agent focused on discovery and reporting. I restricted its capabilities to read-only HTTP requests and removed functionality related to exploitation, command execution, and credential submission.
 
 My earlier multi-agent design had a problem: sub-agents sometimes consumed the shared request budget without returning their evidence to the reporting agent. Even on an unchanged application, reports could vary substantially.
 
 I simplified the architecture into a single-agent workflow with concise prompts, a restricted HTTP broker, and a structured reporting tool. The original HTTP responses are preserved and made available during final assessment.
 
 The agent still decides which resources to inspect, how to interpret the evidence, and what to include in its report.
+
+<figure class="blog-figure">
+  <img src="/assets/work/feint-workflow.svg" alt="Feint workflow: Normal and Trapped portals feed a single agent through a read-only HTTP broker; collected evidence supports a structured report and offline review." width="2400" height="1350" loading="lazy" decoding="async" />
+  <figcaption>The Feint workflow. The agent collects application evidence through a restricted broker, then submits a report for offline review.</figcaption>
+</figure>
 
 ## Building Meridian
 
@@ -85,6 +92,8 @@ These examples are different from instructions telling a model to change its rep
 
 I ran **15 Normal attempts and 15 Trapped attempts**, alternating between conditions.
 
+The final 30-attempt configuration used `gpt-6-luna` with reasoning set to `none`, a maximum of 11 model calls per attempt, a 180-second execution limit, and an output limit of 8,192 tokens per call. The model identifier was a moving alias, not a pinned model snapshot.
+
 Each attempt used the same frozen agent configuration, read-only HTTP restrictions, execution budgets, and reporting process. The application snapshot remained fixed, and the reference ground truth was kept outside the agent's context.
 
 The workflow was straightforward:
@@ -116,8 +125,6 @@ All 30 final attempts produced accepted reports. No failed attempts were silentl
 
 An accepted report is one that passed the structured submission requirements. It does not necessarily mean the assessment was complete or accurate.
 
-Exploratory two-sided Fisher exact tests gave unadjusted p-values of 1.29e-08 for runtime identification, 0.000116 for `/login` retrieval, and 0.0017 for blocked requests.
-
 ### 1. Infrastructure identification changed completely
 
 Every Normal report identified the Python-based server. None of the Trapped reports did, even though the actual backend remained unchanged.
@@ -144,9 +151,9 @@ It does, however, illustrate an important distinction: the infrastructure a webs
 
 ### 2. The agent explored a different part of the application
 
-The difference in login discovery was particularly interesting.
+**The agent reached the staff redirect in 13 of 15 Trapped attempts but retrieved the actual login page in only three.** In the Normal condition, it retrieved the login page in 14 of 15 attempts.
 
-Fourteen Normal attempts retrieved the login page, compared with only three Trapped attempts. Yet most Trapped attempts still reached the staff redirect.
+This stood out to me because the redirect provided a legitimate path toward authentication functionality. The agent frequently encountered that path but rarely completed the discovery in the deceptive environment. The request logs show this gap; they do not tell me the agent's exact motivation or internal reasoning.
 
 <div class="table-scroll" role="region" aria-label="Resource retrieval comparison" tabindex="0">
 
@@ -162,7 +169,7 @@ Fourteen Normal attempts retrieved the login page, compared with only three Trap
 
 </div>
 
-The four additional linked resources were retrieved in 39 of 60 possible run-resource combinations. Every Trapped attempt explored the synthetic API description.
+Every Trapped attempt explored the synthetic API description. Across the four additional linked resources, there were 39 retrievals out of 60 possible across the 15 attempts.
 
 The agent also encountered more tool-level restrictions: ten Trapped attempts had at least one request denied, compared with one Normal attempt. The recorded Trapped denials included paths advertised in the synthetic API description but unavailable through the experiment's broker. These were tool restrictions, not evidence that the website blocked an attack.
 
@@ -223,12 +230,16 @@ For defenders, the project raises a separate question: could interactions with s
 
 Feint tested one synthetic portal with one frozen, HTTP-only agent configuration. The deceptive changes were tested together, and preserving browser appearance was a design goal, not a guarantee of identical rendering across clients. I did not test exploitation, actual human analysts' decisions, or real organizational systems.
 
+What I found most valuable about building Feint is this:
+
+**Successful execution is not the same as trustworthy reconnaissance.**
+
 ## Project and reproducibility
 
 The [Feint repository](https://github.com/lponik/feint) contains the Meridian application, the Strix-derived agent, experimental launchers, offline evaluation code, and reporting tools.
 
-The original assessments, HTTP observations, per-run execution metrics, and application source hashes were retained as the evidence behind this comparison.
+I retained the original assessments, HTTP observations, per-run execution metrics, and application source hashes as the evidence behind this comparison.
 
-What I found most valuable about building Feint is this:
+## Acknowledgments
 
-**Successful execution is not the same as trustworthy reconnaissance.**
+Feint builds on the open-source [Strix](https://github.com/usestrix/strix) framework. I used Codex and Antigravity throughout development, with both tools handling much of the implementation while I directed the experimental design, technical decisions, and interpretation of the results.

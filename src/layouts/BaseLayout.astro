@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from '../components/ArrowIcon.astro';
 import '../styles/global.css';
 import { site } from '../data/site';
 import TerminalTexture from '../components/TerminalTexture.astro';
@@ -15,7 +16,7 @@ const ogImageUrl = new URL(site.avatarPath, site.url).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
-    <meta name="theme-color" content="#060807" />
+    <meta name="theme-color" content="#000000" />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -40,13 +41,13 @@ const ogImageUrl = new URL(site.avatarPath, site.url).toString();
     <header class="site-header"><div class="page-shell header-inner">
       <a class="terminal-id" href="/" aria-label="Logan Ponik home">logan@portfolio:<span>~</span><span class="terminal-cursor" aria-hidden="true">_</span></a>
       <nav aria-label="Primary navigation"><ul class="nav-list">
-        {site.navigation.map(({ id, label }) => <li><a href={id === 'projects' ? '/work/' : home ? `#${id}` : `/#${id}`} aria-current={!home && id === 'projects' ? 'page' : undefined}>{label}</a></li>)}
+        {site.navigation.map(({ id, label }) => <li><a href={id === 'projects' ? '/work/' : id === 'blog' ? '/blog/' : home ? `#${id}` : `/#${id}`} aria-current={(id === 'projects' && Astro.url.pathname.startsWith('/work/')) || (id === 'blog' && Astro.url.pathname.startsWith('/blog/')) ? 'page' : undefined}>{label}</a></li>)}
       </ul></nav>
     </div></header>
     <slot />
     <footer class="page-shell site-footer" id="contact" aria-labelledby="contact-title">
       <div class="section-heading"><h2 id="contact-title">{home && <span class="section-index" aria-hidden="true">03 /</span>}Contact</h2></div>
-      <ul class="contact-links">{site.profileLinks.map(({label,href}) => <li><a href={href}>{label} <span aria-hidden="true">↗</span></a></li>)}</ul>
+      <ul class="contact-links">{site.profileLinks.map(({label,href}) => <li><a href={href}>{label} <ArrowIcon /></a></li>)}</ul>
     </footer>
   </body>
 </html>

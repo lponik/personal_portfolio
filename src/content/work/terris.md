@@ -13,6 +13,11 @@ image:
   alt: Terris map near Newark, New Jersey, showing a selected location and proximity results for nearby Superfund sites and landfills.
   width: 2932
   height: 1618
+figures:
+  - src: /assets/work/terris-architecture.png
+    alt: Terris AWS architecture. CloudFront routes static files to a private S3 bucket and API requests to nginx and a FastAPI container on EC2. Terraform provisions infrastructure and IAM. GitHub Actions tests and deploys the frontend to S3 and the backend through ECR and Systems Manager.
+    width: 2400
+    height: 1350
 related: [aws-infrastructure-terraform]
 ---
 

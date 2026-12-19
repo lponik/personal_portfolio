@@ -9,7 +9,17 @@ const work = defineCollection({
     technologies: z.array(z.string()).default([]),
     code: z.string().url().optional(), demo: z.string().url().optional(),
     image: z.object({src: z.string(), alt: z.string(), width: z.number(), height: z.number()}).optional(),
+    figures: z.array(z.object({src: z.string(), alt: z.string(), width: z.number(), height: z.number()})).default([]),
     related: z.array(z.string()).default([]),
   }),
 });
-export const collections = { work };
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    summary: z.string(),
+    published: z.boolean().default(false),
+  }),
+});
+export const collections = { work, blog };

@@ -50,7 +50,7 @@ function fragmentsFor(cluster: Cluster) {
     characters: [...fragment.text].map((character, index) => {
       const duration = (3.6 + random() * 5.5).toFixed(3);
       const delay = (-random() * 20).toFixed(3);
-      const dim = (.08 + random() * .16).toFixed(3);
+      const dim = (.35 + random() * .2).toFixed(3);
       const variants = [character];
       if (/[0-9a-f]/.test(character) && random() < .28) {
         const alternatives = [...'0123456789abcdef'].filter((glyph) => glyph !== character);

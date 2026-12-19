@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from '../../components/ArrowIcon.astro';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site';
@@ -15,17 +16,20 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'CreativeWork', name
 ---
 <BaseLayout title={`${data.title} | Logan Ponik`} description={data.summary} jsonLd={jsonLd}>
   <main id="main" class="page-shell case-page" tabindex="-1">
-    <a class="back-link" href="/work/">← All work</a>
+    <a class="back-link" href="/work/"><ArrowIcon direction="left" /> All work</a>
     <article>
       <header class="case-header"><h1>{data.title}</h1><p class="case-summary">{data.summary}</p>
-        <div class="case-links">{data.demo && <a class="button-link" href={data.demo} aria-label={`${data.title} demo`}>Demo <span aria-hidden="true">↗</span></a>}{data.code && <a class="text-link" href={data.code} aria-label={`${data.title} source code`}>Code <span aria-hidden="true">↗</span></a>}</div>
+        <div class="case-links">{data.demo && <a class="button-link" href={data.demo} aria-label={`${data.title} demo`}>Demo <ArrowIcon /></a>}{data.code && <a class="text-link" href={data.code} aria-label={`${data.title} source code`}>Source code <ArrowIcon /></a>}</div>
       </header>
       {data.image && <figure class="case-figure">
         <img src={data.image.src} alt={data.image.alt} width={data.image.width} height={data.image.height} fetchpriority="high" />
       </figure>}
 
       <div class="case-body"><div class="prose"><Content /></div></div>
+      {data.figures.map((figure) => <figure class="case-figure">
+        <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
+      </figure>)}
     </article>
-    <nav class="related-work" aria-label="More projects"><a class="text-link" href="/work/">← All work</a>{related.map((entry) => <a class="related-link" href={workUrl(entry)}><span class="eyebrow">Related project</span><span>{entry.data.title} <span aria-hidden="true">↗</span></span></a>)}</nav>
+    <nav class="related-work" aria-label="More projects"><a class="text-link" href="/work/"><ArrowIcon direction="left" /> All work</a>{related.map((entry) => <a class="related-link" href={workUrl(entry)}><span class="eyebrow">Related project</span><span>{entry.data.title} <ArrowIcon /></span></a>)}</nav>
   </main>
 </BaseLayout>

@@ -6,7 +6,7 @@ export const site = {
   avatarPath: '/assets/lponik-headshot.jpg',
   about: 'I like building and troubleshooting the systems that keep software running. I’m interested in cloud infrastructure, security, practical engineering, and applying AI to real problems.',
   email: 'mailto:loganponik@gmail.com',
-  navigation: [{ id: 'about', label: 'About' }, { id: 'projects', label: 'Work' }, { id: 'contact', label: 'Contact' }],
+  navigation: [{ id: 'about', label: 'About' }, { id: 'projects', label: 'Work' }, { id: 'blog', label: 'Blog' }, { id: 'contact', label: 'Contact' }],
   profileLinks: [
     { label: 'Email', href: 'mailto:loganponik@gmail.com' },
     { label: 'GitHub', href: 'https://github.com/lponik' },

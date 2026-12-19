@@ -4,7 +4,7 @@ slug: rocky-linux-homelab
 summary: I built and hardened a Rocky Linux homelab for VPN access, DNS filtering, web hosting, and monitoring.
 kind: case study
 published: true
-selectionOrder: 2
+selectionOrder: 3
 technologies: [Rocky Linux, Ansible, WireGuard, Pi-hole]
 code: https://github.com/lponik/Rocky
 related: [aws-infrastructure-terraform]

@@ -1,0 +1,18 @@
+---
+import ArrowIcon from '../../components/ArrowIcon.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts, blogUrl } from '../../data/blog';
+const posts = await getPublishedPosts();
+---
+<BaseLayout title="Blog | Logan Ponik" description="Notes on building software, security experiments, and what I learned along the way.">
+  <main id="main" class="page-shell archive-page" tabindex="-1">
+    <header class="page-intro"><p class="eyebrow accent">Writing</p><h1>Blog</h1><p>Notes on projects, experiments, and what I learned along the way.</p></header>
+    <section class="archive-list" aria-labelledby="posts-title">
+      <div class="section-heading"><h2 id="posts-title">All posts</h2></div>
+      {posts.map((post) => <article class="project-row">
+        <h3><a href={blogUrl(post)}><span class="row-title">{post.data.title}</span><ArrowIcon class="row-arrow" /></a></h3>
+        <p class="project-summary">{post.data.summary}</p>
+      </article>)}
+    </section>
+  </main>
+</BaseLayout>

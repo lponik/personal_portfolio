@@ -1,11 +1,12 @@
 ---
+import ArrowIcon from './ArrowIcon.astro';
 import { type Project, workUrl } from '../data/work';
 interface Props { project: Project; }
 const { project } = Astro.props;
 const { data } = project;
 ---
 <article class="project-row">
-  <h3><a href={workUrl(project)}><span class="row-title">{data.title}</span><span class="row-arrow" aria-hidden="true">↗</span></a></h3>
+  <h3><a href={workUrl(project)}><span class="row-title">{data.title}</span><ArrowIcon class="row-arrow" /></a></h3>
   <p class="project-summary">{data.summary}</p>
   {data.technologies.length > 0 && <p class="technology-list">{data.technologies.join(' · ')}</p>}
 </article>

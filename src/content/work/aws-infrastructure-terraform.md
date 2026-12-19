@@ -4,7 +4,7 @@ slug: aws-infrastructure-terraform
 summary: I used Terraform to deploy private EC2 instances across two Availability Zones, with load balancing, automatic scaling, and administration without SSH.
 kind: case study
 published: true
-selectionOrder: 3
+selectionOrder: 4
 technologies: [Terraform, AWS, EC2, CloudWatch, Systems Manager]
 code: https://github.com/lponik/terraform-arch
 image:

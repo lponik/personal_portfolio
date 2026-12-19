@@ -1,10 +1,12 @@
 ---
+import ArrowIcon from '../components/ArrowIcon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import { experience, seo, site } from '../data/site';
 import { getPublishedWork, selectHomeWork, workUrl } from '../data/work';
 const { cases, experiments } = selectHomeWork(await getPublishedWork());
 const [featured, ...secondary] = cases;
+const remaining = [...secondary, ...experiments].sort((a, b) => (a.data.selectionOrder ?? Infinity) - (b.data.selectionOrder ?? Infinity));
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: `${site.url}/`, image: new URL(site.avatarPath, site.url).toString(), description: site.about, email: site.email, sameAs: site.profileLinks.filter(({ href }) => href.startsWith('https:')).map(({ href }) => href), alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Delaware' } },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: `${site.name} Portfolio`, url: `${site.url}/` },
@@ -24,7 +26,7 @@ const jsonLd = [
         <div class="about-intro">
           <div class="section-heading"><h2 id="about-title"><span class="section-index" aria-hidden="true">01 /</span> About</h2></div>
           <p class="about-copy">{site.about}</p>
-          <div class="about-actions"><a class="button-link" href="#projects">See my work <span aria-hidden="true">↓</span></a></div>
+          <div class="about-actions"><a class="button-link" href="#projects">See my work <ArrowIcon direction="down" /></a></div>
         </div>
         <article class="internship" id="experience"><p class="eyebrow">Experience · {experience.period}</p><h3>{experience.company} <span>/ {experience.role}</span></h3><ul class="internship-highlights">{experience.highlights.map((highlight) => <li>{highlight}</li>)}</ul></article>
       </div>
@@ -32,11 +34,11 @@ const jsonLd = [
     <section class="work-section section" id="projects" aria-labelledby="projects-title">
       <div class="section-heading"><h2 id="projects-title"><span class="section-index" aria-hidden="true">02 /</span> Selected work</h2></div>
       {featured && <article class:list={['featured-project', { 'without-image': !featured.data.image }]}>
-        <div class="featured-copy"><h3><a href={workUrl(featured)}>{featured.data.title}</a></h3><p class="project-summary">{featured.data.summary}</p>{featured.data.technologies.length > 0 && <p class="technology-list">{featured.data.technologies.join(' · ')}</p>}<a class="text-link" href={workUrl(featured)} aria-label={`View the ${featured.data.title} project`}>View project <span aria-hidden="true">↗</span></a></div>
+        <div class="featured-copy"><h3><a href={workUrl(featured)}>{featured.data.title}</a></h3><p class="project-summary">{featured.data.summary}</p>{featured.data.technologies.length > 0 && <p class="technology-list">{featured.data.technologies.join(' · ')}</p>}<a class="text-link" href={workUrl(featured)} aria-label={`View the ${featured.data.title} project`}>View project <ArrowIcon /></a></div>
         {featured.data.image && <figure class="featured-figure"><img src={featured.data.image.src} width={featured.data.image.width} height={featured.data.image.height} alt={featured.data.image.alt} fetchpriority="high" /></figure>}
       </article>}
-      <div class="project-list">{[...secondary, ...experiments].map((project) => <ProjectRow project={project} />)}</div>
-      <a class="text-link archive-link" href="/work/">All work <span aria-hidden="true">↗</span></a>
+      <div class="project-list">{remaining.map((project) => <ProjectRow project={project} />)}</div>
+      <a class="text-link archive-link" href="/work/">All work <ArrowIcon /></a>
     </section>
   </main>
 </BaseLayout>

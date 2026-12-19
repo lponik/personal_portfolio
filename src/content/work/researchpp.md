@@ -4,7 +4,7 @@ slug: researchpp
 summary: I built a web research CLI inspired by OpenAI's Research mode to draft reports and review their supporting evidence.
 kind: experiment
 published: true
-selectionOrder: 4
+selectionOrder: 5
 technologies: [Python, LangGraph, Pydantic, Tavily]
 code: https://github.com/lponik/researchpp
 related: [terris]

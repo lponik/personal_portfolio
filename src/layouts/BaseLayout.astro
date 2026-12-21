@@ -7,7 +7,8 @@ interface Props { title: string; description: string; jsonLd?: Record<string, un
 const { title, description, jsonLd } = Astro.props;
 const home = Astro.url.pathname === '/';
 const canonicalUrl = new URL(Astro.url.pathname, site.url).toString();
-const ogImageUrl = new URL(site.avatarPath, site.url).toString();
+const isBlog = Astro.url.pathname === '/blog' || Astro.url.pathname.startsWith('/blog/');
+const ogImageUrl = new URL(isBlog ? '/assets/blog-preview.png' : site.avatarPath, site.url).toString();
 ---
 <!doctype html>
 <html lang="en">
@@ -23,9 +24,9 @@ const ogImageUrl = new URL(site.avatarPath, site.url).toString();
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content="Logan Ponik" />
+    <meta property="og:image:alt" content={isBlog ? 'Logan Ponik terminal favicon' : 'Logan Ponik'} />
     <meta property="og:site_name" content={site.name} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={isBlog ? 'summary' : 'summary_large_image'} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
